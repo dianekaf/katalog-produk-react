@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { produkAwal } from "./data/produkAwal";
 import Navbar from "./components/Navbar";
+import ProductForm from "./components/ProductForm";
+import FilterBar from "./components/FilterBar";
 import ProductCard from "./components/ProductCard";
 import Footer from "./components/Footer";
 import "./App.css";
@@ -8,14 +10,32 @@ import "./App.css";
 function App() {
   const [daftarProduk, setDaftarProduk] = useState(produkAwal);
   const [kategoriAktif, setKategoriAktif] = useState("Semua");
+  const [kataKunci, setKataKunci] = useState("");
+  const [filterStatus, setFilterStatus] = useState("Semua");
   const [produkTerpilih, setProdukTerpilih] = useState(null);
 
-  // Menyaring produk berdasarkan kategori yang dipilih di Navbar
-  const produkTersaring = daftarProduk.filter((item) =>
-    kategoriAktif === "Semua" ? true : item.kategori === kategoriAktif
-  );
+  const produkTersaring = daftarProduk.filter((item) => {
+    const cocokKategori =
+      kategoriAktif === "Semua" ? true : item.kategori === kategoriAktif;
 
-  // Event handler: ubah status tersedia / habis
+    const cocokStatus =
+      filterStatus === "Semua"
+        ? true
+        : filterStatus === "Tersedia"
+        ? item.tersedia
+        : !item.tersedia;
+
+    const cocokNama = item.nama
+      .toLowerCase()
+      .includes(kataKunci.toLowerCase());
+
+    return cocokKategori && cocokStatus && cocokNama;
+  });
+
+  const handleTambahProduk = (produkBaru) => {
+    setDaftarProduk((prev) => [produkBaru, ...prev]);
+  };
+
   const handleUbahStatus = (idProduk) => {
     setDaftarProduk((prev) =>
       prev.map((item) =>
@@ -24,7 +44,6 @@ function App() {
     );
   };
 
-  // Event handler: hapus produk dari daftar
   const handleHapusProduk = (idProduk) => {
     setDaftarProduk((prev) => prev.filter((item) => item.id !== idProduk));
     if (produkTerpilih && produkTerpilih.id === idProduk) {
@@ -43,6 +62,16 @@ function App() {
       />
 
       <main className="main-content">
+        <ProductForm onTambahProduk={handleTambahProduk} />
+
+        <FilterBar
+          kataKunci={kataKunci}
+          onUbahKataKunci={setKataKunci}
+          filterStatus={filterStatus}
+          onUbahFilterStatus={setFilterStatus}
+          jumlahHasil={produkTersaring.length}
+        />
+
         <section className="grid-produk">
           {produkTersaring.length > 0 ? (
             produkTersaring.map((item) => (
@@ -55,7 +84,9 @@ function App() {
               />
             ))
           ) : (
-            <p className="pesan-kosong">Belum ada produk pada kategori ini.</p>
+            <p className="pesan-kosong">
+              Produk yang dicari tidak ditemukan.
+            </p>
           )}
         </section>
       </main>
