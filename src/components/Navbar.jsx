@@ -1,16 +1,40 @@
-function Navbar({ nama, nim, totalProduk, kategoriAktif, onPilihKategori }) {
-  const daftarMenu = ["Semua", "Elektronik", "Aksesoris", "Perlengkapan"];
+function Navbar({
+  nama,
+  nim,
+  totalProduk,
+  jumlahTersedia,
+  kategoriAktif,
+  onPilihKategori,
+  tampilForm,
+  onToggleForm
+}) {
+  const daftarMenu = ["Semua", "Outfit", "Tas & Sepatu", "Aksesoris", "Perlengkapan"];
 
   return (
     <header className="navbar">
       <div className="navbar-atas">
         <div>
-          <h1>Katalog Produk Kampus</h1>
+          <span className="brand-pill">PAW &bull; Pertemuan 7</span>
+          <h1>Katalog Produk &amp; Outfit Kampus</h1>
           <p className="identitas">
             {nama} &bull; NIM: <strong>{nim}</strong>
           </p>
         </div>
-        <span className="badge-total">{totalProduk} Produk</span>
+
+        <div className="navbar-kanan">
+          <div className="statistik-ringkas">
+            <span className="badge-total">{totalProduk} Produk</span>
+            <span className="badge-ready">{jumlahTersedia} Ready</span>
+          </div>
+
+          <button
+            type="button"
+            className={tampilForm ? "btn-toggle-form batal" : "btn-toggle-form"}
+            onClick={onToggleForm}
+          >
+            {tampilForm ? "Tutup Form" : "+ Tambah Produk"}
+          </button>
+        </div>
       </div>
 
       <nav className="nav-menu" aria-label="Navigasi Kategori">
