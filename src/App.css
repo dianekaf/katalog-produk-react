@@ -560,3 +560,44 @@
     flex-direction: column;
   }
 }
+
+.preview-upload {
+  margin-top: 4px;
+}
+
+.preview-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview-box img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-hapus-preview {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.btn-hapus-preview:hover {
+  background-color: #fee2e2;
+}
+
+.teks-error-foto {
+  font-size: 0.82rem;
+  color: #b91c1c;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 6px 10px;
+  border-radius: 6px;
+}

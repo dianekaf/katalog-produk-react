@@ -1,4 +1,8 @@
+import { useState } from "react";
+
 function ProductDetail({ produk, onTutupDetail }) {
+  const [gagalMuat, setGagalMuat] = useState(false);
+
   if (!produk) {
     return null;
   }
@@ -10,8 +14,12 @@ function ProductDetail({ produk, onTutupDetail }) {
           className="detail-ikon-box"
           style={{ backgroundColor: produk.warnaLatar || "#e0e7ff" }}
         >
-          {produk.gambar ? (
-            <img src={produk.gambar} alt={produk.nama} />
+          {produk.gambar && !gagalMuat ? (
+            <img
+              src={produk.gambar}
+              alt={produk.nama}
+              onError={() => setGagalMuat(true)}
+            />
           ) : (
             <span>{produk.ikon || "🛍️"}</span>
           )}

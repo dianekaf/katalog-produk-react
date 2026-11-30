@@ -88,6 +88,7 @@ function App() {
         />
 
         <ProductDetail
+          key={produkTerpilih ? produkTerpilih.id : "kosong"}
           produk={produkTerpilih}
           onTutupDetail={() => setProdukTerpilih(null)}
         />
