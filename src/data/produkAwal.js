@@ -7,7 +7,7 @@ export const produkAwal = [
     tersedia: true,
     ikon: "🧥",
     warnaLatar: "#fef3c7",
-    gambar: "",
+    gambar: "/images/cardigan.jpg",
     deskripsi: "Cardigan rajut lembut potongan oversize warna cream, adem dipakai kuliah pagi maupun sore."
   },
   {
@@ -18,7 +18,7 @@ export const produkAwal = [
     tersedia: true,
     ikon: "👜",
     warnaLatar: "#e0e7ff",
-    gambar: "",
+    gambar: "/images/totebag.jpg",
     deskripsi: "Totebag bahan kanvas tebal dengan resleting utama dan saku dalam, muat laptop 14 inci."
   },
   {
@@ -29,7 +29,7 @@ export const produkAwal = [
     tersedia: false,
     ikon: "⌚",
     warnaLatar: "#fce7f3",
-    gambar: "",
+    gambar: "/images/jam-tangan.jpg",
     deskripsi: "Jam tangan analog dial minimalis dengan strap kulit sintetis coklat muda tahan percikan air."
   },
   {
@@ -40,7 +40,7 @@ export const produkAwal = [
     tersedia: true,
     ikon: "👔",
     warnaLatar: "#dcfce7",
-    gambar: "",
+    gambar: "/images/kemeja.jpg",
     deskripsi: "Kemeja bahan katun linen ringan warna sage green, tidak mudah kusut dan nyaman seharian."
   },
   {
@@ -51,7 +51,7 @@ export const produkAwal = [
     tersedia: true,
     ikon: "🥤",
     warnaLatar: "#e0f2fe",
-    gambar: "",
+    gambar: "/images/tumbler.jpg",
     deskripsi: "Botol minum stainless tahan dingin & panas hingga 8 jam, pas dimasukkan ke side pocket tas."
   },
   {
@@ -62,7 +62,7 @@ export const produkAwal = [
     tersedia: true,
     ikon: "👟",
     warnaLatar: "#f3e8ff",
-    gambar: "",
+    gambar: "/images/sneakers.jpg",
     deskripsi: "Sepatu kanvas putih sol empuk dengan desain bersih yang mudah dipadukan dengan outfit apa saja."
   }
 ];

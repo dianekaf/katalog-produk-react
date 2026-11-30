@@ -375,11 +375,12 @@
 
 .kartu-visual {
   position: relative;
-  height: 132px;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid #f1f5f9;
 }
 
 .kartu-ikon {
@@ -387,10 +388,11 @@
   user-select: none;
 }
 
-.kartu-gambar {
+.kartu-gambar { 
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .kartu-visual .status-ada,
@@ -398,6 +400,11 @@
   position: absolute;
   top: 10px;
   right: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  z-index: 2;
 }
 
 .status-ada {
